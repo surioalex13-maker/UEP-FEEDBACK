@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UEP Electric Fan Feedback Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f3f3f3;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+    }
+
+    textarea {
+        height: 80px;
+    }
+
+    .options label {
+        font-weight: normal;
+        display: block;
+        margin: 5px 0;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>UEP Campus Electric Fan Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g., Dela Cruz, Juan T.">
+
+        <label>1. Which classroom/area has the electric fan problem?</label>
+        <input type="text" id="location" placeholder="e.g., Acad Building, Department">
+
+        <label>2. How many electric fans are in this room?</label>
+        <input type="number" id="fan_count" min="0">
+
+        <label>3. Condition of the electric fan(s): (Check all that apply)</label>
+        <div class="options">
+            <label><input type="checkbox" name="condition" value="Working properly"> Working properly</label>
+            <label><input type="checkbox" name="condition" value="Not rotating"> Not rotating</label>
+            <label><input type="checkbox" name="condition" value="No power"> No power</label>
+            <label><input type="checkbox" name="condition" value="Making loud noise"> Making loud noise</label>
+            <label><input type="checkbox" name="condition" value="Weak airflow"> Weak airflow</label>
+            <label><input type="checkbox" name="condition" value="Overheating"> Overheating</label>
+            <label><input type="checkbox" name="condition" value="Damaged blades/cover"> Damaged blades/cover</label>
+            <label><input type="checkbox" name="condition" value="Other"> Other:</label>
+            <input type="text" id="condition_other">
+        </div>
+
+        <label>4. Which electric fan type is affected?</label>
+        <div class="options">
+            <label><input type="radio" name="fan_type" value="Wall-mounted"> Wall-mounted</label>
+            <label><input type="radio" name="fan_type" value="Ceiling fan"> Ceiling fan</label>
+            <label><input type="radio" name="fan_type" value="Stand fan"> Stand fan</label>
+            <label><input type="radio" name="fan_type" value="Desk fan"> Desk fan</label>
+            <label><input type="radio" name="fan_type" value="Industrial fan"> Industrial fan</label>
+        </div>
+
+        <label>5. How often does this electric fan problem occur?</label>
+        <div class="options">
+            <label><input type="radio" name="frequency" value="Daily"> Daily</label>
+            <label><input type="radio" name="frequency" value="Weekly"> Weekly</label>
+            <label><input type="radio" name="frequency" value="Occasionally"> Occasionally</label>
+            <label><input type="radio" name="frequency" value="Rarely"> Rarely</label>
+        </div>
+
+        <label>6. How does this problem affect the room?</label>
+        <div class="options">
+            <label><input type="checkbox" name="effect" value="Room becomes too hot/uncomfortable"> Room becomes too hot/uncomfortable</label>
+            <label><input type="checkbox" name="effect" value="Hard to focus"> Hard to focus on class/activities</label>
+            <label><input type="checkbox" name="effect" value="Noise disturbance"> Creates noise disturbance</label>
+            <label><input type="checkbox" name="effect" value="Safety concern"> Safety concern (wires, sparks, overheating)</label>
+            <label><input type="checkbox" name="effect" value="Other"> Other:</label>
+            <input type="text" id="effect_other">
+        </div>
+
+        <label>7. Would you use the e-feedback system to report electric fan issues?</label>
+        <div class="options">
+            <label><input type="radio" name="use_system" value="Yes"> Yes</label>
+            <label><input type="radio" name="use_system" value="No"> No</label>
+            <label><input type="radio" name="use_system" value="Maybe"> Maybe</label>
+        </div>
+
+        <label>8. Additional comments or suggestions:</label>
+        <textarea id="comments"></textarea>
+
+        <button type="button" onclick="window.location.href='CES.html'">Back</button>
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbxtor90Qtl2CPL0M6Z3ek6Ggirc7-fIXBdAzrJdKwb4YLFyK5W-3CRMylNNsZJ4qHOQVg/exec";
+
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Collect condition checkboxes
+    let condition_list = [...document.querySelectorAll('input[name="condition"]:checked')].map(c => c.value);
+    if (document.getElementById("condition_other").value !== "")
+        condition_list.push(document.getElementById("condition_other").value);
+
+    // Collect effect checkboxes
+    let effect_list = [...document.querySelectorAll('input[name="effect"]:checked')].map(e => e.value);
+    if (document.getElementById("effect_other").value !== "")
+        effect_list.push(document.getElementById("effect_other").value);
+
+    // Data object to send to Google Sheets
+    const data = {
+        name: document.getElementById("name").value,
+        location: document.getElementById("location").value,
+        fan_count: document.getElementById("fan_count").value,
+        condition: condition_list.join(", "),
+        fan_type: document.querySelector('input[name="fan_type"]:checked')?.value || "",
+        frequency: document.querySelector('input[name="frequency"]:checked')?.value || "",
+        effect: effect_list.join(", "),
+        use_system: document.querySelector('input[name="use_system"]:checked')?.value || "",
+        comments: document.getElementById("comments").value
+    };
+
+    // Send data to Google Sheets
+    fetch(URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    alert("Feedback submitted successfully!");
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UEP Campus CR Feedback Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f3f3f3;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+
+    input[type="text"], textarea, select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+    }
+
+    textarea {
+        height: 80px;
+    }
+
+    .options {
+        margin: 8px 0;
+    }
+
+    .options label {
+        font-weight: normal;
+        margin-right: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>UEP Campus Restroom (CR) Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g., Dela Cruz, Juan T.">
+
+        <label>1. Which UEP campus CR do you use most often?</label>
+        <input type="text" id="campusCR" placeholder="e.g., Acad Building, Hostel Building">
+
+        <label>2. Rate the cleanliness of this CR:</label>
+        <div class="options">
+            <label><input type="radio" name="cleanliness" value="1"> 1</label>
+            <label><input type="radio" name="cleanliness" value="2"> 2</label>
+            <label><input type="radio" name="cleanliness" value="3"> 3</label>
+            <label><input type="radio" name="cleanliness" value="4"> 4</label>
+            <label><input type="radio" name="cleanliness" value="5"> 5</label>
+        </div>
+
+        <label>3. Availability & Condition of Facilities:</label>
+
+        <label>Toilets / Flushing Mechanisms:</label>
+        <div class="options">
+            <label><input type="radio" name="toilet" value="Working"> Working</label>
+            <label><input type="radio" name="toilet" value="Broken"> Broken</label>
+            <label><input type="radio" name="toilet" value="Missing"> Missing</label>
+        </div>
+
+        <label>Handwashing Stations:</label>
+        <div class="options">
+            <label><input type="radio" name="handwashing" value="Available"> Available</label>
+            <label><input type="radio" name="handwashing" value="Unavailable"> Unavailable</label>
+        </div>
+
+        <label>Hand Dryers / Paper Towels:</label>
+        <div class="options">
+            <label><input type="radio" name="dryer" value="Available"> Available</label>
+            <label><input type="radio" name="dryer" value="Unavailable"> Unavailable</label>
+        </div>
+
+        <label>Lighting:</label>
+        <div class="options">
+            <label><input type="radio" name="lighting" value="Working"> Working</label>
+            <label><input type="radio" name="lighting" value="Dim / Broken"> Dim / Broken</label>
+        </div>
+
+        <label>Door Locks:</label>
+        <div class="options">
+            <label><input type="radio" name="door" value="Working"> Working</label>
+            <label><input type="radio" name="door" value="Broken"> Broken</label>
+        </div>
+
+        <label>4. Biggest problem with this CR:</label>
+        <div class="options">
+            <label><input type="radio" name="problem" value="Too dirty / unhygienic"> Too dirty / unhygienic</label><br>
+            <label><input type="radio" name="problem" value="Lack of basic supplies"> Lack of basic supplies</label><br>
+            <label><input type="radio" name="problem" value="Broken facilities"> Broken facilities</label><br>
+            <label><input type="radio" name="problem" value="Not enough stalls / overcrowded"> Not enough stalls / overcrowded</label><br>
+            <label><input type="radio" name="problem" value="Bad odor"> Bad odor</label><br>
+            <label><input type="radio" name="problem" value="Other"> Other</label>
+        </div>
+
+        <label>5. How often do you face these problems?</label>
+        <div class="options">
+            <label><input type="radio" name="frequency" value="Daily"> Daily</label>
+            <label><input type="radio" name="frequency" value="Weekly"> Weekly</label>
+            <label><input type="radio" name="frequency" value="Occasionally"> Occasionally</label>
+            <label><input type="radio" name="frequency" value="Rarely"> Rarely</label>
+        </div>
+
+        <label>6. Would you use the e-feedback system to report CR issues?</label>
+        <div class="options">
+            <label><input type="radio" name="useSystem" value="Yes"> Yes</label>
+            <label><input type="radio" name="useSystem" value="No"> No</label>
+            <label><input type="radio" name="useSystem" value="Maybe"> Maybe</label>
+        </div>
+
+        <label>7. Additional comments or suggestions:</label>
+        <textarea id="comments"></textarea>
+        
+        <button type="button" onclick="window.location.href='CES.html'">Back</button>
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzVtm_xOv9VzK9gH1Ntq6CxvBsdpEZHduHx6y2G4XgsBcCi-6mpua1UE_jYRAi1ThTL/exec"; // ← Replace this
+
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        campusCR: document.getElementById("campusCR").value,
+        cleanliness: document.querySelector('input[name="cleanliness"]:checked')?.value || "",
+        toiletCondition: document.querySelector('input[name="toilet"]:checked')?.value || "",
+        handwashing: document.querySelector('input[name="handwashing"]:checked')?.value || "",
+        handDryer: document.querySelector('input[name="dryer"]:checked')?.value || "",
+        lighting: document.querySelector('input[name="lighting"]:checked')?.value || "",
+        doorLocks: document.querySelector('input[name="door"]:checked')?.value || "",
+        biggestProblem: document.querySelector('input[name="problem"]:checked')?.value || "",
+        problemFrequency: document.querySelector('input[name="frequency"]:checked')?.value || "",
+        useSystem: document.querySelector('input[name="useSystem"]:checked')?.value || "",
+        comments: document.getElementById("comments").value
+    };
+
+    fetch(URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    alert("Feedback submitted successfully!");
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>

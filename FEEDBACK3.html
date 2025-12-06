@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UEP Room Condition Feedback Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f3f3f3;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: bold;
+        margin-top: 15px;
+        display: block;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+    }
+
+    textarea {
+        height: 80px;
+    }
+
+    .options {
+        margin: 8px 0;
+    }
+
+    .options label {
+        font-weight: normal;
+        margin-right: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        margin-top: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>UEP Campus Room Condition Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="e.g., Dela Cruz, Juan T.">
+
+        <label>1. Which UEP classroom/room are you reporting?</label>
+        <input type="text" id="room_location" placeholder="e.g., Acad Building, Department">
+
+        <label>2. Rate the overall room condition (1–5)</label>
+        <div class="options">
+            <label><input type="radio" name="condition_rating" value="1"> 1</label>
+            <label><input type="radio" name="condition_rating" value="2"> 2</label>
+            <label><input type="radio" name="condition_rating" value="3"> 3</label>
+            <label><input type="radio" name="condition_rating" value="4"> 4</label>
+            <label><input type="radio" name="condition_rating" value="5"> 5</label>
+        </div>
+
+        <label>Chairs/armchairs:</label>
+        <div class="options">
+            <label><input type="radio" name="chairs" value="working"> Working</label>
+            <label><input type="radio" name="chairs" value="broken"> Broken</label>
+            <label><input type="radio" name="chairs" value="insufficient"> Insufficient</label>
+        </div>
+
+        <label>Tables/desks:</label>
+        <div class="options">
+            <label><input type="radio" name="tables" value="working"> Working</label>
+            <label><input type="radio" name="tables" value="broken"> Broken</label>
+        </div>
+
+        <label>Whiteboard/chalkboard:</label>
+        <div class="options">
+            <label><input type="radio" name="board" value="clean"> Clean</label>
+            <label><input type="radio" name="board" value="dirty"> Dirty</label>
+            <label><input type="radio" name="board" value="damaged"> Damaged</label>
+        </div>
+
+        <label>Air ventilation/windows:</label>
+        <div class="options">
+            <label><input type="radio" name="ventilation" value="working"> Working</label>
+            <label><input type="radio" name="ventilation" value="not_working"> Not working</label>
+        </div>
+
+        <label>Electric fans/aircon:</label>
+        <div class="options">
+            <label><input type="radio" name="air_unit" value="working"> Working</label>
+            <label><input type="radio" name="air_unit" value="not_working"> Not working</label>
+        </div>
+
+        <label>Lighting:</label>
+        <div class="options">
+            <label><input type="radio" name="lighting" value="working"> Working</label>
+            <label><input type="radio" name="lighting" value="broken"> Dim/Broken</label>
+        </div>
+
+        <label>Electrical outlets:</label>
+        <div class="options">
+            <label><input type="radio" name="outlets" value="working"> Working</label>
+            <label><input type="radio" name="outlets" value="loose"> Loose/Broken</label>
+        </div>
+
+        <label>Door/locks:</label>
+        <div class="options">
+            <label><input type="radio" name="door" value="working"> Working</label>
+            <label><input type="radio" name="door" value="broken"> Broken</label>
+        </div>
+
+        <label>4. Main problem (choose one)</label>
+        <div class="options">
+            <label><input type="radio" name="main_problem" value="broken_facilities"> Broken facilities</label>
+            <label><input type="radio" name="main_problem" value="dirty"> Dirty</label>
+            <label><input type="radio" name="main_problem" value="ventilation"> Poor ventilation</label>
+            <label><input type="radio" name="main_problem" value="insufficient_furniture"> Not enough furniture</label>
+            <label><input type="radio" name="main_problem" value="electrical"> Electrical issues</label>
+            <label><input type="radio" name="main_problem" value="safety"> Safety risks</label>
+            <label><input type="radio" name="main_problem" value="other"> Other:</label>
+            <input type="text" id="problem_other">
+        </div>
+
+        <label>5. How often?</label>
+        <div class="options">
+            <label><input type="radio" name="frequency" value="daily"> Daily</label>
+            <label><input type="radio" name="frequency" value="weekly"> Weekly</label>
+            <label><input type="radio" name="frequency" value="occasionally"> Occasionally</label>
+            <label><input type="radio" name="frequency" value="rarely"> Rarely</label>
+        </div>
+
+        <label>6. Would you use the e-feedback system?</label>
+        <div class="options">
+            <label><input type="radio" name="use_system" value="yes"> Yes</label>
+            <label><input type="radio" name="use_system" value="no"> No</label>
+            <label><input type="radio" name="use_system" value="maybe"> Maybe</label>
+        </div>
+
+        <label>7. Additional comments:</label>
+        <textarea id="comments"></textarea>
+
+        <button type="button" onclick="window.location.href='CES.html'">Back</button>
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbzYV2CKi4AI5RPa2hiZ3-3qyJ1gHRQOTfJRw_58FGiKhjmOlZ-BpjXLy6HBfS0nx0nHtg/exec";
+
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let mainProblem = document.querySelector("input[name='main_problem']:checked")?.value || "";
+    if (mainProblem === "other") {
+        mainProblem = document.getElementById("problem_other").value;
+    }
+
+    const data = {
+        name: document.getElementById("name").value,
+        room_location: document.getElementById("room_location").value,
+        condition_rating: document.querySelector("input[name='condition_rating']:checked")?.value || "",
+        chairs: document.querySelector("input[name='chairs']:checked")?.value || "",
+        tables: document.querySelector("input[name='tables']:checked")?.value || "",
+        board: document.querySelector("input[name='board']:checked")?.value || "",
+        ventilation: document.querySelector("input[name='ventilation']:checked")?.value || "",
+        air_unit: document.querySelector("input[name='air_unit']:checked")?.value || "",
+        lighting: document.querySelector("input[name='lighting']:checked")?.value || "",
+        outlets: document.querySelector("input[name='outlets']:checked")?.value || "",
+        door: document.querySelector("input[name='door']:checked")?.value || "",
+        main_problem: mainProblem,
+        frequency: document.querySelector("input[name='frequency']:checked")?.value || "",
+        use_system: document.querySelector("input[name='use_system']:checked")?.value || "",
+        comments: document.getElementById("comments").value
+    };
+
+    fetch(URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    alert("Feedback submitted successfully!");
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>

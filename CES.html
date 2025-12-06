@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campus E-Feedback System - Mockup</title>
+  <style>
+    :root{
+      --bg:#e6dfdf;
+      --panel:#ffffff;
+      --muted:#292626;
+      --accent:#e6e6e6;
+      --text:#222;
+      --btn:#d9d9d9;
+      --shadow: 0 2px 6px rgba(0,0,0,0.06);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,#1619d3,#e4dbdb);}
+    .container{
+      max-width:1100px;
+      margin:28px auto;
+      background:var(--panel);
+      box-shadow:var(--shadow);
+      border-radius:6px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      grid-template-rows: 1fr 220px;
+      gap:18px;
+      padding:18px;
+    }
+
+    .left{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      padding:10px;
+    }
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo img{
+      width:68px;
+      height:68px;
+      object-fit:cover;
+      border-radius:6px;
+      background:#ac9f9f;
+      box-shadow:var(--shadow);
+    }
+    .brand {
+      font-weight:700;
+      letter-spacing:1px;
+      color:var(--text);
+      font-size:14px;
+    }
+    .login-card{
+      background:var(--accent);
+      padding:12px;
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .avatar {
+      width:36px; height:36px; border-radius:50%; background:#1434c4; display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+    }
+    .login-info input{
+      border:1px solid #3e0dee; padding:8px; border-radius:4px; width:170px;
+    }
+    .logout-btn{
+      margin-top:8px;
+      display:inline-block;
+      background:var(--btn);
+      border:none;
+      padding:8px 12px;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    .students{
+      margin-top:auto;
+      padding:12px;
+      background:linear-gradient(180deg,#1f77ce,#dedce4);
+      border-radius:6px;
+      box-shadow:var(--shadow);
+    }
+    .students h4{margin:0 0 8px 0; font-size:13px; color:var(--muted)}
+    .search{
+      display:flex; gap:8px;
+    }
+    .search input{
+      flex:1; padding:10px; border-radius:20px; border:1px solid #e0e0e0; background:#fff;
+    }
+
+    .right-top{
+      padding:12px;
+      border-radius:6px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .panel-title{
+      text-align:center;
+      background:var(--accent);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:var(--text);
+      width:260px;
+      margin:0 auto;
+    }
+
+    .feedback-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      margin-top:6px;
+    }
+
+    .fb-item{
+      width:320px;
+      padding:14px 16px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#3e2dd6,#efefef);
+      box-shadow: 0 2px 4px rgba(66, 55, 55, 0.04);
+      border:1px solid #363242;
+      cursor:pointer;
+      text-align:left;
+      font-weight:600;
+    }
+    .fb-item:hover{transform:translateY(-2px); transition:all .12s ease}
+    .fb-item.active{background:#dfe7ff; border-color:#c3d0ff}
+
+    .right-bottom{
+      grid-column: 2 / 3;
+      padding:12px;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      border-radius:6px;
+    }
+
+    .suggestion-box{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .suggestion-box label{font-size:13px; color:var(--muted)}
+    .suggestion-box textarea{
+      width:100%; min-height:120px; resize:vertical;
+      padding:10px; border-radius:8px; border:1px solid #1b1a1a; font-size:14px;
+    }
+
+    .actions{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      min-width:120px;
+    }
+    .btn{
+      padding:10px 16px; border-radius:8px; border:1px solid #cfcfcf; background:var(--btn); cursor:pointer;
+    }
+    .btn.primary{
+      background:#5b78b3; color:#fff; border:none;
+    }
+
+    .detail-panel{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      background:#fff;
+      border:1px solid #eee;
+      box-shadow:var(--shadow);
+    }
+    .detail-panel h3{margin:4px 0 8px 0; font-size:16px}
+    .detail-panel p{margin:0; color:#444; font-size:14px}
+
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr; grid-template-rows:auto auto; padding:12px}
+      .right-bottom{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" role="application">
+
+    <div class="left" aria-label="left column">
+      <div class="logo">
+        <img src="C:\Users\admin\OneDrive\Pictures\Saved Pictures\images.jpg" alt="Logo">
+        <div class="brand">UEP CAMPUS E-FEEDBACK<br>
+        SYSTEM</div>
+      </div>
+
+      <div class="login-card" aria-live="polite">
+        <div class="avatar" id="avatar"></div>
+        <div class="login-info">
+          <div>Logged in as</div>
+          <input id="userName" type="text" value="">
+        </div>
+        <div style="margin-left:auto" class="logout-wrap">
+          <button class="logout-btn" id="logoutBtn">
+            <a onclick="window.location.href='log.html'">Log Out </a></button>
+        </div>
+      </div>
+
+      <div class="students" aria-label="students area">
+        <h4>STUDENTS</h4>
+        <div class="search">
+          <input placeholder="Search a student who logged in..." id="studentSearch">
+          <button class="btn" onclick="alert('Search not implemented')">🔍</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-top" aria-label="feedback options">
+      <div class="panel-title">FEEDBACK IN UEP CAMPUS</div>
+
+      <div class="feedback-list" role="list" aria-label="feedback list">
+        <div class="fb-item" data-id="restroom" tabindex="0">
+        <a onclick="window.location.href='FEEDBACK1.html'">1. UEP Campus Restroom</a></div> 
+        <div class="fb-item" data-id="electric" tabindex="0">
+        <a onclick="window.location.href='FEEDBACK2.html'">2. UEP Campus Electric Fan / Aircon</a></div>
+        <div class="fb-item" data-id="room" tabindex="0">
+        <a onclick="window.location.href='FEEDBACK3.html'">3. UEP Campus Room Condition</a></div>
+      </div>    
+
+      <div class="detail-panel" id="detailPanel" aria-live="polite">
+        <h3>Select a feedback type</h3>
+        <p>Click one of the items above to report or view details.</p>
+      </div>
+    </div>
+
+    <div class="right-bottom" aria-label="feedback details">
+      <div class="suggestion-box">
+        <label for="suggest">Any Suggestions</label>
+        <textarea id="suggest" placeholder="Type your suggestions or description of the problem..."></textarea>
+      </div>
+
+      <div class="actions"><br><br>
+        <button class="btn" id="backBtn">
+          <a onclick="window.location.href='log.html'">Back</a></button>
+        <button class="btn primary" id="submitBtn">Submit</button>
+
+
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  const LOGIN_PAGE = 'login.html';
+
+  const items = document.querySelectorAll('.fb-item');
+  const detail = document.getElementById('detailPanel');
+  const avatar = document.getElementById('avatar');
+  const userNameInput = document.getElementById('userName');
+
+  let selected = null;
+
+  const detailsMap = {
+    restroom: {
+      title: 'UEP Campus Restroom',
+      desc: 'Report restroom issues: cleanliness, plumbing, lighting, or supplies.'
+    },
+    electric: {
+      title: 'UEP Campus Electric Fan / Aircon',
+      desc: 'Report fans or air conditioning problems: not working, noisy, or temperature issues.'
+    },
+    room: {
+      title: 'UEP Campus Room Condition',
+      desc: 'Report room issues: chairs, tables, boards, lighting, outlets, doors, ventilation.'
+    }
+  };
+
+  function setActive(id){
+    selected = id;
+    items.forEach(it => {
+      it.classList.toggle('active', it.dataset.id === id);
+    });
+    const info = detailsMap[id];
+    detail.innerHTML = '<h3>' + info.title + '</h3><p>' + info.desc + '</p>';
+  }
+
+  items.forEach(it => {
+    it.addEventListener('click', () => setActive(it.dataset.id));
+    it.addEventListener('keydown', (e) => { if(e.key === 'Enter') setActive(it.dataset.id); });
+  });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    selected = null;
+    items.forEach(it => it.classList.remove('active'));
+    detail.innerHTML = '<h3>Select a feedback type</h3><p>Click one of the items above to report or view details.</p>';
+    document.getElementById('suggest').value = '';
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', () => {
+    const user = userNameInput.value.trim() || 'Anonymous';
+    const feedbackType = selected || 'not selected';
+    const suggestion = document.getElementById('suggest').value.trim();
+
+    if(feedbackType === 'not selected'){
+      alert('Please select a feedback type (click one of the three items).');
+      return;
+    }
+    if(!suggestion){
+      if(!confirm('No description provided. Submit anyway?')) return;
+    }
+
+    const payload = {
+      user: user,
+      feedback: feedbackType,
+      suggestion: suggestion,
+      timestamp: new Date().toISOString()
+    };
+
+    let stored = JSON.parse(localStorage.getItem('name')) || [];
+    stored.push(payload);
+    localStorage.setItem('CR_feedback_dashboard', JSON.stringify(stored));
+
+    alert('Feedback submitted!');
+    document.getElementById('suggest').value = '';
+    items.forEach(it => it.classList.remove('active'));
+    detail.innerHTML = '<h3>Thank you!</h3><p>Your feedback has been recorded.</p>';
+    selected = null;
+  });
+
+  const loggedName = localStorage.getItem('username') || localStorage.getItem('loggedName') || '';
+
+  if(!loggedName){
+    window.location.href = LOGIN_PAGE;
+  } else {
+    userNameInput.value = loggedName;
+    const initial = loggedName.trim().charAt(0).toUpperCase() || 'U';
+    avatar.textContent = initial;
+
+    const logoBox = document.getElementById('logoBox');
+    logoBox.textContent = initial;
+    logoBox.style.background = '#fff';
+    logoBox.style.color = '#000';
+  }
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    if(confirm('Log out?')){
+      localStorage.removeItem('username');
+      localStorage.removeItem('loggedName');
+      window.location.href = "log.html";
+    }
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', () => {
+    const q = document.getElementById('studentSearch').value.trim();
+    if(!q) { alert('Enter a student name to search.'); return; }
+    alert('Search feature not implemented in this mockup.\nSearch query: ' + q);
+  });
+
+  items.forEach((it) => {
+    it.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        it.click();
+      }
+    });
+  });
+
+</script>
+
+</body>
+</html>
